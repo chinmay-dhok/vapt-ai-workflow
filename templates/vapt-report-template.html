@@ -2,175 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Internal VAPT Verification Report — Template</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --ink: #0f172a;
-      --muted: #475569;
-      --surface: #f8fafc;
-      --border: rgba(15, 23, 42, 0.10);
-      --spectrum: linear-gradient(95deg, #38bdf8 0%, #60a5fa 48%, #34d399 100%);
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--ink);
-      background: #ffffff;
-      max-width: 900px;
-      margin: 2.2rem auto;
-      padding: 0 1.5rem 3rem;
-      line-height: 1.58;
-      -webkit-font-smoothing: antialiased;
-    }
-    header {
-      position: relative;
-      overflow: hidden;
-      background: #080c14;
-      color: #f1f5f9;
-      padding: 2.2rem 2.4rem;
-      border-radius: 24px;
-      margin-bottom: 2.2rem;
-    }
-    header::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--spectrum);
-    }
-    .kicker {
-      font-family: "Google Sans Code", ui-monospace, monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #38bdf8;
-      margin-bottom: 0.5rem;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.95rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-    }
-    .ring-text {
-      background: var(--spectrum);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .meta {
-      font-family: "Google Sans Code", ui-monospace, monospace;
-      color: #a3a9b2;
-      font-size: 0.82rem;
-      margin-top: 0.7rem;
-    }
-    h2 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin: 2rem 0 0.85rem;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.22rem 0.68rem;
-      border-radius: 999px;
-      font-family: "Google Sans Code", ui-monospace, monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .high { background: #fce8e6; color: #b3261e; }
-    .med { background: #fef0c7; color: #945800; }
-    .finding {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.4rem 1.65rem;
-      margin-bottom: 1.25rem;
-      page-break-inside: avoid;
-    }
-    .finding h3 {
-      margin: 0 0 0.6rem;
-      font-size: 1.08rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    code, pre {
-      font-family: "Google Sans Code", ui-monospace, monospace;
-    }
-    code {
-      background: #eceff4;
-      padding: 0.15rem 0.45rem;
-      border-radius: 6px;
-      font-size: 0.84rem;
-    }
-    pre {
-      background: #0a0b0d;
-      color: #f2f3f5;
-      padding: 1.1rem 1.25rem;
-      border-radius: 14px;
-      overflow-x: auto;
-      font-size: 0.83rem;
-      line-height: 1.55;
-    }
-    .table-wrap {
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      margin: 1rem 0 1.75rem;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 0.78rem 1rem; text-align: left; }
-    tr:last-child td { border-bottom: none; }
-    th {
-      background: var(--surface);
-      font-family: "Google Sans Code", ui-monospace, monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-    @media print {
-      body { margin: 0; padding: 0.5in; max-width: none; }
-      header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; max-width: 860px; margin: 2rem auto; padding: 0 1.5rem; line-height: 1.55; }
+    header { background: #0f172a; color: #f8fafc; padding: 2rem; border-radius: 14px; margin-bottom: 2rem; }
+    .meta { color: #94a3b8; font-size: 0.9rem; margin-top: 0.5rem; }
+    .badge { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
+    .high { background: #fee2e2; color: #991b1b; }
+    .med { background: #fef3c7; color: #92400e; }
+    .finding { border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; page-break-inside: avoid; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.8rem; text-align: left; }
+    th { background: #f1f5f9; }
   </style>
 </head>
 <body>
   <header>
-    <div class="kicker">Offensive AppSec · Contextual CVSS v3.1 Triage</div>
-    <h1>VAPT Revalidation &amp; <span class="ring-text">Remediation Report</span></h1>
+    <h1 style="margin:0;">VAPT Revalidation &amp; Remediation Report</h1>
     <div class="meta">Target: &lt;Service / SDK Name&gt; · Environment: Production Perimeter · Date: YYYY-MM-DD</div>
   </header>
-
-  <h2>1. Executive Summary Ledger</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>ID</th><th>Finding</th><th>Scanner Rating</th><th>Contextual Rating</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td><code>F-01</code></td><td>Unauthenticated Open-Proxy SSRF on Preview Endpoint</td><td>High (8.6)</td><td><span class="badge high">High (7.5)</span></td><td>Confirmed · Fixed in PR #42</td></tr>
-        <tr><td><code>F-02</code></td><td>Permissive CORS on Public Static Asset Host</td><td>High (7.4)</td><td><span class="badge med">Informational</span></td><td>Re-rated (Zero credentials/PII)</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>2. Technical Reproduction &amp; Fix Verification</h2>
+  <h2>1. Executive Summary Table</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Finding</th><th>Vendor Rating</th><th>Verified Rating</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>F1</td><td>Unauthenticated Open-Proxy SSRF on Preview Endpoint</td><td>High (8.6)</td><td><span class="badge high">High (7.5)</span></td><td>Confirmed · Fixed in PR #42</td></tr>
+      <tr><td>F2</td><td>Permissive CORS on Public Static Asset Host</td><td>High (7.4)</td><td><span class="badge med">Informational</span></td><td>Mis-rated (No credentials/PII)</td></tr>
+    </tbody>
+  </table>
   <div class="finding">
-    <h3>F-01 — Unauthenticated Open-Proxy SSRF <span class="badge high">CVSS 7.5 High</span></h3>
+    <h3>F1 — Unauthenticated Open-Proxy SSRF <span class="badge high">CVSS 7.5 High</span></h3>
     <p><strong>Vector:</strong> <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code></p>
     <p><strong>Reproduction Evidence:</strong></p>
     <pre>GET /api/v1/preview?url=http://169.254.169.254/computeMetadata/v1/ HTTP/1.1
 Host: app.example.com</pre>
-    <p><strong>Remediation:</strong> Enforce scheme/host allowlisting, resolve DNS once, and block RFC1918, link-local, and cloud metadata CIDRs on the outbound HTTP client.</p>
+    <p><strong>Remediation:</strong> Enforce scheme/host allowlisting, resolve DNS once and block RFC1918/link-local/metadata CIDRs on outbound HTTP client.</p>
   </div>
 </body>
 </html>
