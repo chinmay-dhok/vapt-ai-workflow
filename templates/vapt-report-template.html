@@ -1,176 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Internal VAPT Verification Report — Template</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Internal VAPT Revalidation &amp; Remediation Report — Template (v3.0)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1e1e1e;
-      --muted: #5f5f5f;
-      --surface: #f5f6f8;
-      --border: rgba(0, 0, 0, 0.10);
-      --spectrum: linear-gradient(90deg, #ea4335 0%, #d93b7a 30%, #8b3fe6 64%, #4285f4 100%);
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--ink);
-      background: #ffffff;
-      max-width: 900px;
-      margin: 2.2rem auto;
-      padding: 0 1.5rem 3rem;
-      line-height: 1.58;
-      -webkit-font-smoothing: antialiased;
-    }
-    header {
-      position: relative;
-      overflow: hidden;
-      background: #0a0b0d;
-      color: #f2f3f5;
-      padding: 2.2rem 2.4rem;
-      border-radius: 24px;
-      margin-bottom: 2.2rem;
-    }
-    header::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--spectrum);
-    }
-    .kicker {
-      font-family: "Google Sans Code", ui-monospace, monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #8ab4f8;
-      margin-bottom: 0.5rem;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.95rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-    }
-    .ring-text {
-      background: var(--spectrum);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .meta {
-      font-family: "Google Sans Code", ui-monospace, monospace;
-      color: #a3a9b2;
-      font-size: 0.82rem;
-      margin-top: 0.7rem;
-    }
-    h2 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin: 2rem 0 0.85rem;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.22rem 0.68rem;
-      border-radius: 999px;
-      font-family: "Google Sans Code", ui-monospace, monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .high { background: #fce8e6; color: #b3261e; }
-    .med { background: #fef0c7; color: #945800; }
-    .finding {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.4rem 1.65rem;
-      margin-bottom: 1.25rem;
-      page-break-inside: avoid;
-    }
-    .finding h3 {
-      margin: 0 0 0.6rem;
-      font-size: 1.08rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    code, pre {
-      font-family: "Google Sans Code", ui-monospace, monospace;
-    }
-    code {
-      background: #eceff4;
-      padding: 0.15rem 0.45rem;
-      border-radius: 6px;
-      font-size: 0.84rem;
-    }
-    pre {
-      background: #0a0b0d;
-      color: #f2f3f5;
-      padding: 1.1rem 1.25rem;
-      border-radius: 14px;
-      overflow-x: auto;
-      font-size: 0.83rem;
-      line-height: 1.55;
-    }
-    .table-wrap {
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      margin: 1rem 0 1.75rem;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 0.78rem 1rem; text-align: left; }
-    tr:last-child td { border-bottom: none; }
-    th {
-      background: var(--surface);
-      font-family: "Google Sans Code", ui-monospace, monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-    @media print {
-      body { margin: 0; padding: 0.5in; max-width: none; }
-      header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
-  </style>
+  <link rel="stylesheet" href="./vapt-report-template.css">
 </head>
 <body>
-  <header>
-    <div class="kicker">Offensive AppSec · Contextual CVSS v3.1 Triage</div>
-    <h1>VAPT Revalidation &amp; <span class="ring-text">Remediation Report</span></h1>
-    <div class="meta">Target: &lt;Service / SDK Name&gt; · Environment: Production Perimeter · Date: YYYY-MM-DD</div>
+  <a class="skip-link" href="#main-content">Skip to security report</a>
+
+  <header class="navbar-wrap">
+    <nav class="navbar-pill" aria-label="Primary navigation">
+      <div class="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>VAPT Report Template</span>
+        <span class="nav-badge">v3.0 · SAMPLE</span>
+      </div>
+      <div class="nav-links">
+        <a href="#findings">Findings</a>
+        <a href="#history">Version History</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-theme" aria-label="Switch to light theme">Light Mode</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-print">Print / PDF</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-csv">Export CSV</button>
+      </div>
+    </nav>
   </header>
 
-  <h2>1. Executive Summary Ledger</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>ID</th><th>Finding</th><th>Scanner Rating</th><th>Contextual Rating</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td><code>F-01</code></td><td>Unauthenticated Open-Proxy SSRF on Preview Endpoint</td><td>High (8.6)</td><td><span class="badge high">High (7.5)</span></td><td>Confirmed · Fixed in PR #42</td></tr>
-        <tr><td><code>F-02</code></td><td>Permissive CORS on Public Static Asset Host</td><td>High (7.4)</td><td><span class="badge med">Informational</span></td><td>Re-rated (Zero credentials/PII)</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <main id="main-content">
+    <section class="hero container">
+      <div class="kicker">SYNTHETIC TEMPLATE · DUAL-AUDIENCE · STRICT CSP (SCRIPT-SRC 'SELF')</div>
+      <h1>VAPT Revalidation &amp; <span class="ring-text">Remediation Report</span></h1>
+      <p class="hero-lead">
+        Replace the sample entries in <code>vapt-report-template.js</code> with your real assessment data.
+        Designed so <strong>non-technical stakeholders</strong> immediately grasp <em>what was found</em> and <em>how it could be abused</em>, while <strong>engineers</strong> get exact evidence, code fixes, and multi-cycle version history.
+      </p>
+      <div class="hero-meta">
+        <span class="pill-ok" id="score-pill">4 / 5 Fixed · 0 Critical Open</span>
+        <span class="chip">Target: app.example.com (Sample)</span>
+        <span class="chip">Methodology: OWASP WSTG v4.2 + Contextual CVSS v3.1</span>
+      </div>
+    </section>
 
-  <h2>2. Technical Reproduction &amp; Fix Verification</h2>
-  <div class="finding">
-    <h3>F-01 — Unauthenticated Open-Proxy SSRF <span class="badge high">CVSS 7.5 High</span></h3>
-    <p><strong>Vector:</strong> <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code></p>
-    <p><strong>Reproduction Evidence:</strong></p>
-    <pre>GET /api/v1/preview?url=http://169.254.169.254/computeMetadata/v1/ HTTP/1.1
-Host: app.example.com</pre>
-    <p><strong>Remediation:</strong> Enforce scheme/host allowlisting, resolve DNS once, and block RFC1918, link-local, and cloud metadata CIDRs on the outbound HTTP client.</p>
-  </div>
+    <section class="band-section" aria-label="Severity summary ledger">
+      <div class="container">
+        <dl class="facts-ledger">
+          <div class="fact-cell">
+            <dt>CRITICAL · TOP PRIORITY</dt>
+            <dd id="fact-critical">0 open</dd>
+            <button type="button" class="fact-link" data-quick-sev="critical">Filter Critical ↓</button>
+          </div>
+          <div class="fact-cell">
+            <dt>HIGH · URGENT</dt>
+            <dd id="fact-high">1 open</dd>
+            <button type="button" class="fact-link" data-quick-sev="high">Filter High ↓</button>
+          </div>
+          <div class="fact-cell">
+            <dt>MEDIUM · IMPORTANT</dt>
+            <dd id="fact-medium">0 open</dd>
+            <button type="button" class="fact-link" data-quick-sev="medium">Filter Medium ↓</button>
+          </div>
+          <div class="fact-cell">
+            <dt>LOW · HYGIENE</dt>
+            <dd id="fact-low">0 open</dd>
+            <button type="button" class="fact-link" data-quick-sev="low">Filter Low ↓</button>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="findings" class="section container">
+      <div class="section-head">
+        <div>
+          <div class="kicker">INTERACTIVE FINDINGS</div>
+          <h2>What Was Found, How It Could Be Exploited &amp; How It Was Fixed</h2>
+        </div>
+        <span class="filter-count" id="visible-count">Showing 5 of 5</span>
+      </div>
+
+      <div class="filter-bar" role="region" aria-label="Reading mode and filters">
+        <div class="mode-row" role="group" aria-label="Reading mode">
+          <span class="bar-label">Reading Mode:</span>
+          <button type="button" class="pill active" data-mode="both" aria-pressed="true">Plain English + Technical</button>
+          <button type="button" class="pill" data-mode="plain" aria-pressed="false">Plain English Only</button>
+          <button type="button" class="pill" data-mode="tech" aria-pressed="false">Technical Deep-Dive</button>
+        </div>
+        <div class="filter-controls">
+          <div class="mode-row" role="group" aria-label="Severity filter">
+            <span class="bar-label">Severity:</span>
+            <button type="button" class="pill active" data-sev="all" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-sev="critical" aria-pressed="false">Critical</button>
+            <button type="button" class="pill" data-sev="high" aria-pressed="false">High</button>
+            <button type="button" class="pill" data-sev="medium" aria-pressed="false">Medium</button>
+            <button type="button" class="pill" data-sev="low" aria-pressed="false">Low</button>
+          </div>
+          <label class="search-wrap" for="search-input">
+            <span class="sr-only">Search findings</span>
+            <input id="search-input" type="search" placeholder="Search ID, asset, plain summary, CVE, middleware…">
+          </label>
+        </div>
+      </div>
+
+      <div id="findings-host" class="findings-list" aria-live="polite"></div>
+    </section>
+
+    <section id="history" class="band-section section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">AUDIT TRAIL</div>
+            <h2>Version History (Sample Multi-Cycle Lifecycle)</h2>
+          </div>
+        </div>
+        <div id="history-host" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="spectrum-rule" aria-hidden="true"></div>
+    <p>Sanitized v3.0 template from <code>vapt-ai-workflow</code> · Zero real targets or secrets · Strict CSP (zero inline scripts/styles, zero <code>.innerHTML</code>)</p>
+  </footer>
+
+  <script src="./vapt-report-template.js" defer></script>
 </body>
 </html>
