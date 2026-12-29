@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Contextual CVSS v3.1 calculator & perimeter re-rating helper for internal VAPT triage."""
 
 from __future__ import annotations
@@ -36,9 +37,7 @@ def roundup(val: float) -> float:
 
 
 def parse_vector(vector: str) -> dict[str, str]:
-    raw = vector.strip()
-    if raw.startswith("CVSS:3.1/"):
-        raw = raw[len("CVSS:3.1/") :]
+    raw = vector.strip().removeprefix("CVSS:3.1/")
     parts: dict[str, str] = {}
     for token in raw.split("/"):
         if ":" not in token:

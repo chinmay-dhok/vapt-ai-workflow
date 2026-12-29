@@ -102,7 +102,7 @@
         plainExploit: "If an upstream Action tag were compromised or re-pointed, CI runners could execute malicious code during routine builds.",
         plainFix: "Pinned every Action to its full 40-character commit SHA and declared explicit `permissions: contents: read` at workflow scope.",
         evidence: "Workflow YAML used `actions/checkout@v4` prior to fix; pinned to full 40-char SHA + read-only token permissions after fix.",
-        snippet: "permissions:\n  contents: read\nsteps:\n  - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4",
+        snippet: "permissions:\n  contents: read\nsteps:\n  - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
       },
     ],
   };
